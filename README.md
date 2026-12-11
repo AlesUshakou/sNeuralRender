@@ -42,7 +42,7 @@ Frames from <a href="https://peach.blender.org/">Big Buck Bunny</a>, © 2008 Ble
 | Nuke | 15.1, 16.1, 17.0 or 17.1 (Windows builds included; NukeX / Studio work the same) |
 | GPU | NVIDIA GPU supported by DLSS 5 Neural Rendering (GeForce RTX 40 / 50 series). **Tested on GeForce RTX 5090 and RTX PRO 6000 Blackwell.** |
 | Driver | A recent NVIDIA display driver. Tested with **610.88** (R610). The Neural Rendering runtime itself declares a minimum of 470; on 596.86 it created and evaluated feature 18 in our logs, but the plugin was not tested there. If `runtime info` shows an NGX error, update the driver first. |
-| Runtime | **`nvngx_dlssnr.dll`, not included** — NVIDIA's Neural Rendering runtime, tested build 310.8.0. `get_runtime.bat` in the download fetches it (see [Install](#install)); by hand: [docs/RUNTIME.md](docs/RUNTIME.md). |
+| Runtime | **`nvngx_dlssnr.dll`, not included** — NVIDIA's Neural Rendering runtime, tested builds 310.9.16 and 310.8.0. `get_runtime.bat` in the download fetches it (see [Install](#install)); by hand: [docs/RUNTIME.md](docs/RUNTIME.md). |
 
 ## Install
 
@@ -65,7 +65,7 @@ Frames from <a href="https://peach.blender.org/">Big Buck Bunny</a>, © 2008 Ble
    ```
 
 2. Double-click **`sNeuralRender\get_runtime.bat`**. It downloads `nvngx_dlssnr.dll` (about
-   110 MB; tested build 310.8.0, NVIDIA-signed) and the optional `nvngx_dlss.dll` (30 MB, enables
+   180 MB; build 310.9.16, NVIDIA-signed) and the optional `nvngx_dlss.dll` (30 MB, enables
    the `DLAA` modes) from public GitHub mirrors, checks their SHA-256 and puts them into
    `sNeuralRender\runtime\`. By downloading the files you accept NVIDIA's terms.
 
@@ -143,8 +143,8 @@ zero. Finished frames are cached (`cache (MB)`).
   above `recovery threshold` keep their level and colour through `highlight recovery`, but the
   network itself gets them as flat white, so it adds no new texture inside such an area; what
   comes back there is the original detail, not reconstructed one.
-- Runtime 310.8.0 ignores its depth input and has one weight set; the node therefore exposes
-  neither depth nor presets (they will come back when a runtime uses them).
+- Runtimes 310.8.0 and 310.9.16 ignore their depth input, so the node does not expose depth (it will
+  come back when a runtime uses it). Runtime 310.9.16 has two networks: the `network` knob chooses.
 - Windows only, Nuke 15.1, 16.1, 17.0 and 17.1 (other versions need a rebuild from source).
 - Temporal results depend on the frame order: a Write that starts mid-shot replays `history`
   frames first, and Nuke's own caching does not know about frames before the current one.
